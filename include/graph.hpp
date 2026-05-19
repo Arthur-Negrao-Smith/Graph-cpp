@@ -12,7 +12,7 @@ public:
   void addEdge(int v, int w);
 
   const std::vector<int> &adj(int v) const;
-  const std::string toString() const;
+  std::string toString() const;
 
 private:
   std::vector<int> m_vertices;

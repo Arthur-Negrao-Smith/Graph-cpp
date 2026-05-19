@@ -1,11 +1,11 @@
-#include "include/graph.hpp"
+#include "graph.hpp"
 #include <format>
 #include <string>
 #include <vector>
 
 Graph::Graph(int V) {
-  m_vertices.reserve(sizeof(int) * V);
-  m_adj.reserve(sizeof(std::vector<int>) * V);
+  m_vertices.reserve(V);
+  m_adj.reserve(V);
 
   for (int v = 0; v < V; v++) {
     m_adj.push_back(std::vector<int>());
@@ -26,7 +26,7 @@ int Graph::E() const {
 }
 
 void Graph::addEdge(int v, int w) {
-  if (w > this->V() && w < 0)
+  if (w > this->V() || w < 0)
     return;
 
   m_adj.at(v).push_back(w);
@@ -34,7 +34,7 @@ void Graph::addEdge(int v, int w) {
 
 const std::vector<int> &Graph::adj(int v) const { return m_adj.at(v); }
 
-const std::string Graph::toString() const {
+std::string Graph::toString() const {
   std::string graph;
 
   graph = "[";
@@ -42,7 +42,7 @@ const std::string Graph::toString() const {
   int edge_idx = 0;
   for (const auto &edge : m_adj) {
     for (int v : edge) {
-      graph += std::format("(%d, %d), ", edge_idx, v);
+      graph += std::format("({}, {}),", edge_idx, v);
     }
     edge_idx++;
   }
